@@ -1,0 +1,46 @@
+#############################################################################
+# A8 D4 DS1 Gauges Green Engineering Menu Page
+# Install to: /mnt/efs-system/engdefs/DS1Gauges.esd
+# Every script entry points to one argument-free wrapper script under
+# /mnt/mediadisk/ds1gauges/bin/act-*.sh (required by MMI 3G+ .esd runner).
+#############################################################################
+
+screen  ds1gauges  Main
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-status.sh"
+      label    "Show Status & Safe-Start State"
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-apply.sh"
+      label    "Enable / Re-Apply DS1 Gauges"
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-disable.sh"
+      label    "Switch Back to Stock Factory Mode"
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-reset-safe-start.sh"
+      label    "Clear Safe-Start Suspended Flag"
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-save-logs.sh"
+      label    "Copy Diagnostic Logs to SD Card"
+
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/ds1gauges/bin/act-factory-restore.sh"
+      label    "Full Factory Restore (/lsd/lsd.sh)"
+
+   keyValue
+      value    String per 3 0x00120004
+      label    "Software train"
+
+   keyValue
+      value    int per 3 0x00000023
+      label    "Battery voltage (x100 mV)"
+      poll     500
+
+   keyValue
+      value    int per 1 0x000E0043
+      label    "Hard disk temperature"
+      poll     1000

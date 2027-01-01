@@ -1,0 +1,17 @@
+#############################################
+# A8 D4 DS1 MMI Green Engineering Menu Page
+# Install to: /mnt/efs-system/engdefs/Ds1Mod.esd
+#############################################
+
+screen  Ds1Mod  Main
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/s8mod/bin/act-status.sh"
+      label    "Show A8 DS1 Status"
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/s8mod/bin/act-save-logs.sh"
+      label    "Copy DS1 & MMI Logs to SD"
+
+screen  Ds1Restore  Ds1Mod
+   script
+      value    sys 1 0x0100 "/mnt/mediadisk/s8mod/bin/act-factory-restore.sh"
+      label    "YES - Restore Factory MMI"

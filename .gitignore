@@ -1,0 +1,36 @@
+# Build & staging outputs
+mmi-java/build/
+build/
+dist/
+*.jar
+*.class
+*.exe
+
+# User-supplied OEM firmware / third-party files (NEVER commit)
+mmi-java/tools/k0942-stock/*
+!mmi-java/tools/k0942-stock/README.md
+mmi-java/tools/bin/*
+!mmi-java/tools/bin/README.md
+fw-extract/
+backups/
+
+# Proprietary captures, tuning binaries, XDFs & personal datalogs
+*.har
+*.xdf
+*.bin
+*.ben
+*.csv
+DS1_logs/
+DIAG_*.txt
+LAUNCH_TEST_*.txt
+DTC_*.txt
+install-log.txt
+rescue-log.txt
+
+# Archives & OS clutter
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
